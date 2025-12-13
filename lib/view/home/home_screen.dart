@@ -1,7 +1,7 @@
 import 'package:dream_journey/models/travel_card_model.dart';
 import 'package:dream_journey/resources/app_colors.dart';
 import 'package:dream_journey/resources/app_typography.dart';
-import 'package:dream_journey/view/home/widgets/travel_card_widget.dart';
+import 'package:dream_journey/view/home/widgets/swipe_video_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
@@ -57,11 +57,12 @@ class _HomeScreenState extends State<HomeScreen> {
             Text("Dream Journey", style: AppTypography.playfairBold(24)),
             SizedBox(height: 30.h),
             SizedBox(
-              height: 420.h,
+              height: 450.h,
+              width: 250.w,
               child: CardSwiper(
-                cardsCount: cards.length,
+                cardsCount: 3,
                 numberOfCardsDisplayed: 3,
-                backCardOffset: Offset(30.w, 20.h),
+                backCardOffset: Offset(45.w, 0.h),
                 padding: EdgeInsets.zero,
                 cardBuilder: (
                   context,
@@ -69,7 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   percentThresholdX,
                   percentThresholdY,
                 ) {
-                  return TravelVideoCard(
+                  return SwipeVideoCard(
                     controller: controllers[index],
                     card: cards[index],
                   );

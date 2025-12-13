@@ -10,7 +10,4 @@ class AppAssets {
 
   // Profile Pic
   static const profilePic = 'assets/profile.jpeg';
-
-  static const pic1 = 'assets/pic1.jpg';
-  static const pic1Detail = 'assets/pic1_detail.jpg';
 }

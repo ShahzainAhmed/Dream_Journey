@@ -12,7 +12,7 @@ class AppThemes {
       backgroundColor: AppColors.kTransparentColor,
       surfaceTintColor: AppColors.kTransparentColor,
       systemOverlayStyle: SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
+        statusBarColor: AppColors.kTransparentColor,
         statusBarIconBrightness: Brightness.dark, // Android
         statusBarBrightness: Brightness.light, // iOS
       ),
@@ -21,7 +21,7 @@ class AppThemes {
 
   static void setSystemUIOverlayStyle() {
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
+      statusBarColor: AppColors.kTransparentColor,
       statusBarIconBrightness: Brightness.dark, // Android
       statusBarBrightness: Brightness.light, // iOS
     ));
