@@ -1,29 +1,80 @@
+import 'package:dream_journey/models/travel_card_model.dart';
 import 'package:dream_journey/resources/app_colors.dart';
 import 'package:dream_journey/resources/app_typography.dart';
+import 'package:dream_journey/view/home/widgets/travel_card_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_card_swiper/flutter_card_swiper.dart';
+import 'package:video_player/video_player.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  late final List<VideoPlayerController> controllers;
+
+  @override
+  void initState() {
+    super.initState();
+
+    controllers = cards.map((card) {
+      final controller = VideoPlayerController.asset(card.video)
+        ..setLooping(true)
+        ..setVolume(0)
+        ..initialize().then((_) => setState(() {})) // loads video in memory
+        ..play();
+      return controller;
+    }).toList();
+  }
+
+  @override
+  void dispose() {
+    for (var controller in controllers) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 40.h),
+            SizedBox(height: 60.h),
             Text(
-              "Dream Journey",
-              style: AppTypography.playfairBold(24),
-            ),
-            SizedBox(height: 4.h),
-            Text(
-              "Open your Global Dream Journey",
+              "Welcome to",
               style: AppTypography.interMedium(14)
                   .copyWith(color: AppColors.kGreyColor),
+            ),
+            SizedBox(height: 4.h),
+            Text("Dream Journey", style: AppTypography.playfairBold(24)),
+            SizedBox(height: 30.h),
+            SizedBox(
+              height: 420.h,
+              child: CardSwiper(
+                cardsCount: cards.length,
+                numberOfCardsDisplayed: 3,
+                backCardOffset: Offset(30.w, 20.h),
+                padding: EdgeInsets.zero,
+                cardBuilder: (
+                  context,
+                  index,
+                  percentThresholdX,
+                  percentThresholdY,
+                ) {
+                  return TravelVideoCard(
+                    controller: controllers[index],
+                    card: cards[index],
+                  );
+                },
+              ),
             ),
           ],
         ),
