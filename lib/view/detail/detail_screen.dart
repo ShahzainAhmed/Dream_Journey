@@ -3,6 +3,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:dream_journey/resources/app_colors.dart';
 import 'package:dream_journey/resources/app_typography.dart';
+import 'package:dream_journey/view/detail/widgets/bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -64,7 +65,7 @@ class DetailScreen extends StatelessWidget {
             alignment: Alignment.bottomCenter,
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
-              height: Get.height * 0.4,
+              height: Get.height * 0.45,
               width: Get.width,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -127,12 +128,17 @@ class DetailScreen extends StatelessWidget {
                       style: AppTypography.interLight(13).copyWith(
                           color: AppColors.kWhiteColor, wordSpacing: 4),
                     ),
-                  )
+                  ),
+                  SizedBox(height: 20.h),
                 ],
               ),
             ),
           ),
         ],
+      ),
+      bottomSheet: BottomSheetWidget(
+        price: int.parse(card.price),
+        travelCardModel: card,
       ),
     );
   }
