@@ -3,7 +3,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:dream_journey/resources/app_colors.dart';
 import 'package:dream_journey/resources/app_typography.dart';
-import 'package:dream_journey/view/detail/widgets/bottom_sheet_widget.dart';
+import 'package:dream_journey/view/detail/widgets/booking_action_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -136,7 +136,7 @@ class DetailScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomSheet: BottomSheetWidget(
+      bottomSheet: BookingActionBar(
         price: int.parse(card.price),
         travelCardModel: card,
       ),

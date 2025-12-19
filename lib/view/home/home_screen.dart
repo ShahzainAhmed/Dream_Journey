@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:dream_journey/models/travel_card_model.dart';
 import 'package:dream_journey/resources/app_colors.dart';
 import 'package:dream_journey/resources/app_typography.dart';
@@ -48,33 +49,43 @@ class _HomeScreenState extends State<HomeScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 60.h),
-            Text(
-              "Welcome to",
-              style: AppTypography.interMedium(14)
-                  .copyWith(color: AppColors.kGreyColor),
+            FadeInDown(
+              delay: const Duration(milliseconds: 100),
+              child: Text(
+                "Welcome to",
+                style: AppTypography.interMedium(14)
+                    .copyWith(color: AppColors.kGreyColor),
+              ),
             ),
             SizedBox(height: 4.h),
-            Text("Dream Journey", style: AppTypography.playfairBold(24)),
-            SizedBox(height: 30.h),
+            FadeInUp(
+              delay: const Duration(milliseconds: 300),
+              child:
+                  Text("Dream Journey", style: AppTypography.playfairBold(28)),
+            ),
+            SizedBox(height: 20.h),
             SizedBox(
               height: 450.h,
               width: 250.w,
-              child: CardSwiper(
-                cardsCount: 3,
-                numberOfCardsDisplayed: 3,
-                backCardOffset: Offset(45.w, 0.h),
-                padding: EdgeInsets.zero,
-                cardBuilder: (
-                  context,
-                  index,
-                  percentThresholdX,
-                  percentThresholdY,
-                ) {
-                  return SwipeVideoCard(
-                    controller: controllers[index],
-                    card: cards[index],
-                  );
-                },
+              child: BounceInRight(
+                delay: const Duration(milliseconds: 600),
+                child: CardSwiper(
+                  cardsCount: 3,
+                  numberOfCardsDisplayed: 3,
+                  backCardOffset: Offset(45.w, 0.h),
+                  padding: EdgeInsets.zero,
+                  cardBuilder: (
+                    context,
+                    index,
+                    percentThresholdX,
+                    percentThresholdY,
+                  ) {
+                    return SwipeVideoCard(
+                      controller: controllers[index],
+                      card: cards[index],
+                    );
+                  },
+                ),
               ),
             ),
           ],

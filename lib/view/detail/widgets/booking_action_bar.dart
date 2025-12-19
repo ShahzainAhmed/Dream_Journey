@@ -10,10 +10,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class BottomSheetWidget extends StatelessWidget {
+class BookingActionBar extends StatelessWidget {
   final TravelCardModel travelCardModel;
   final int price;
-  const BottomSheetWidget(
+  const BookingActionBar(
       {super.key, required this.price, required this.travelCardModel});
 
   @override
@@ -60,8 +60,9 @@ class BottomSheetWidget extends StatelessWidget {
                   height: 46.h,
                   width: Get.width * 0.5,
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(50.r),
-                      color: AppColors.kWhiteColor.withOpacity(0.5)),
+                    borderRadius: BorderRadius.circular(50.r),
+                    color: AppColors.kWhiteColor.withOpacity(0.5),
+                  ),
                   child: Center(
                     child: Text(
                       "Book Now",

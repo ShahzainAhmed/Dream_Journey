@@ -1,4 +1,5 @@
-import 'package:bounce/bounce.dart';
+import 'package:animate_do/animate_do.dart';
+import 'package:bounce/bounce.dart' as bounce;
 import 'package:dream_journey/resources/app_assets.dart';
 import 'package:dream_journey/resources/app_colors.dart';
 import 'package:dream_journey/resources/app_typography.dart';
@@ -10,7 +11,6 @@ import 'package:get/get.dart';
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
-  // @override
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,53 +28,81 @@ class OnboardingScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              "Explore.",
-              style: AppTypography.interExtraBold(48)
-                  .copyWith(color: AppColors.kWhiteColor),
+            FadeInUp(
+              delay: const Duration(milliseconds: 100),
+              child: Text(
+                "Explore.",
+                style: AppTypography.playfairExtraBold(48)
+                    .copyWith(color: AppColors.kWhiteColor),
+              ),
             ),
-            Text("Travel.", style: AppTypography.interExtraBold(48)),
-            Text("Inspire.", style: AppTypography.interExtraBold(48)),
+            FadeInUp(
+              delay: const Duration(milliseconds: 300),
+              child:
+                  Text("Travel.", style: AppTypography.playfairExtraBold(48)),
+            ),
+            FadeInUp(
+              delay: const Duration(milliseconds: 500),
+              child:
+                  Text("Inspire.", style: AppTypography.playfairExtraBold(48)),
+            ),
             SizedBox(height: 10.h),
-            Text("Life is all about journey.",
-                style: AppTypography.interLight(14)),
+            FadeInUp(
+              delay: const Duration(milliseconds: 700),
+              child: Text("Life is all about journey.",
+                  style: AppTypography.interLight(14)),
+            ),
             SizedBox(height: 2.h),
-            Text("Find yours.", style: AppTypography.interLight(14)),
+            FadeInUp(
+                delay: const Duration(milliseconds: 900),
+                child:
+                    Text("Find yours.", style: AppTypography.interLight(14))),
           ],
         ),
       ),
-      bottomSheet: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            Bounce(
-              onTap: () => Get.offNamed(AppRoutes.bottomNavigationBar),
-              child: Container(
-                height: 55.h,
-                width: Get.width,
-                decoration: BoxDecoration(
-                  color: AppColors.kButtonColor,
-                  borderRadius: BorderRadius.circular(20.r),
-                ),
-                child: Center(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        "Get Started",
-                        style: AppTypography.interBold(18)
-                            .copyWith(color: AppColors.kWhiteColor),
+      bottomSheet: FadeInUp(
+        delay: const Duration(milliseconds: 1100),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              bounce.Bounce(
+                onTap: () => Get.toNamed(AppRoutes.bottomNavigationBar),
+                child: Container(
+                  height: 55.h,
+                  width: Get.width,
+                  decoration: BoxDecoration(
+                    color: AppColors.kButtonColor,
+                    borderRadius: BorderRadius.circular(100.r),
+                    boxShadow: [
+                      BoxShadow(
+                        // color: Color(0xffb9c2c8),
+                        color: Colors.white,
+                        blurRadius: 8,
+                        offset: const Offset(0, 0),
                       ),
-                      SizedBox(width: 10.w),
-                      Icon(Icons.arrow_forward,
-                          color: AppColors.kWhiteColor, size: 24),
                     ],
+                  ),
+                  child: Center(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "Get Started",
+                          style: AppTypography.interBold(18)
+                              .copyWith(color: AppColors.kWhiteColor),
+                        ),
+                        SizedBox(width: 10.w),
+                        Icon(Icons.arrow_forward,
+                            color: AppColors.kWhiteColor, size: 24),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -16,7 +16,10 @@ class AppTypography {
   static TextStyle interExtraBold(double size) => GoogleFonts.inter(
       fontSize: size.sp, fontWeight: FontWeight.w700, letterSpacing: 0);
 
-  // Playfair Display (Medium, Bold, ExtraBold)
+  // Playfair Display (Light, Medium, Bold, ExtraBold)
+  static TextStyle playfairLight(double size) => GoogleFonts.playfairDisplay(
+      fontSize: size.sp, fontWeight: FontWeight.w400, letterSpacing: 0);
+
   static TextStyle playfairMedium(double size) => GoogleFonts.playfairDisplay(
       fontSize: size.sp, fontWeight: FontWeight.w500, letterSpacing: 0);
 
