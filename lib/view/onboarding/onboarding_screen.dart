@@ -7,22 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+class OnboardingScreen extends StatelessWidget {
+  const OnboardingScreen({super.key});
 
-  @override
-  State<SplashScreen> createState() => _SplashScreenState();
-}
-
-class _SplashScreenState extends State<SplashScreen> {
-  @override
-  void initState() {
-    super.initState();
-    Future.delayed(const Duration(seconds: 2), () {
-      Get.offNamed(AppRoutes.bottomNavigationBar);
-    });
-  }
-
+  // @override
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -42,12 +30,14 @@ class _SplashScreenState extends State<SplashScreen> {
           children: [
             Text(
               "Explore.",
-              style: AppTypography.interExtraBold(48).copyWith(color: AppColors.kWhiteColor),
+              style: AppTypography.interExtraBold(48)
+                  .copyWith(color: AppColors.kWhiteColor),
             ),
             Text("Travel.", style: AppTypography.interExtraBold(48)),
             Text("Inspire.", style: AppTypography.interExtraBold(48)),
             SizedBox(height: 10.h),
-            Text("Life is all about journey.", style: AppTypography.interLight(14)),
+            Text("Life is all about journey.",
+                style: AppTypography.interLight(14)),
             SizedBox(height: 2.h),
             Text("Find yours.", style: AppTypography.interLight(14)),
           ],
@@ -59,6 +49,7 @@ class _SplashScreenState extends State<SplashScreen> {
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             Bounce(
+              onTap: () => Get.offNamed(AppRoutes.bottomNavigationBar),
               child: Container(
                 height: 55.h,
                 width: Get.width,
