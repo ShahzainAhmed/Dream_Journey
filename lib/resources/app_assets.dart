@@ -1,4 +1,7 @@
 class AppAssets {
+  // Background
+  static const backgroundImage = 'assets/splashBg.jpg';
+  
   // Logo
   static const appLogo = 'assets/app_logo.png';
   static const appLogo2 = 'assets/app_logo2.png';

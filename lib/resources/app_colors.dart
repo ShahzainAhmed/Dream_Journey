@@ -10,4 +10,5 @@ class AppColors {
   static const Color kCategory2 = Color(0xff262c36);
   static const Color kCategory3 = Color(0xff522f39);
   static const Color kCategory4 = Color(0xffa8a8a8);
+  static const Color kButtonColor = Color(0xff61bbb1);
 }

@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
           title: 'Dream Journey',
           theme: AppThemes.defaultTheme,
           getPages: AppPages.getPages,
-          initialRoute: AppRoutes.bottomNavigationBar,
+          initialRoute: AppRoutes.splashScreen,
         );
       },
     );
