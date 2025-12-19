@@ -18,7 +18,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(hours: 2), () {
+    Future.delayed(const Duration(seconds: 2), () {
       Get.offNamed(AppRoutes.bottomNavigationBar);
     });
   }
@@ -42,16 +42,14 @@ class _SplashScreenState extends State<SplashScreen> {
           children: [
             Text(
               "Explore.",
-              style: AppTypography.interExtraBold(48)
-                  .copyWith(color: AppColors.kWhiteColor),
+              style: AppTypography.interExtraBold(48).copyWith(color: AppColors.kWhiteColor),
             ),
             Text("Travel.", style: AppTypography.interExtraBold(48)),
             Text("Inspire.", style: AppTypography.interExtraBold(48)),
             SizedBox(height: 10.h),
-            Text("Life is all about journey.",
-                style: AppTypography.interMedium(14)),
+            Text("Life is all about journey.", style: AppTypography.interLight(14)),
             SizedBox(height: 2.h),
-            Text("Find yours.", style: AppTypography.interMedium(14)),
+            Text("Find yours.", style: AppTypography.interLight(14)),
           ],
         ),
       ),
@@ -69,10 +67,18 @@ class _SplashScreenState extends State<SplashScreen> {
                   borderRadius: BorderRadius.circular(20.r),
                 ),
                 child: Center(
-                  child: Text(
-                    "Get Started",
-                    style: AppTypography.interBold(18)
-                        .copyWith(color: AppColors.kWhiteColor),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Get Started",
+                        style: AppTypography.interBold(18)
+                            .copyWith(color: AppColors.kWhiteColor),
+                      ),
+                      SizedBox(width: 10.w),
+                      Icon(Icons.arrow_forward,
+                          color: AppColors.kWhiteColor, size: 24),
+                    ],
                   ),
                 ),
               ),
