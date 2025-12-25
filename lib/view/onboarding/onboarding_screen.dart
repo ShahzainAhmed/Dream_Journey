@@ -63,7 +63,7 @@ class OnboardingScreen extends StatelessWidget {
       bottomSheet: FadeInUp(
         delay: const Duration(milliseconds: 1100),
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
+          padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 30.h),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -77,8 +77,7 @@ class OnboardingScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(100.r),
                     boxShadow: [
                       BoxShadow(
-                        // color: Color(0xffb9c2c8),
-                        color: Colors.white,
+                        color: AppColors.kWhiteColor,
                         blurRadius: 8,
                         offset: const Offset(0, 0),
                       ),
