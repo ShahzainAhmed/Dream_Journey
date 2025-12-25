@@ -34,6 +34,7 @@ class SwipeVideoCard extends StatelessWidget {
       child: Hero(
         tag: card.title,
         child: Material(
+          color: Colors.transparent,
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20.r),
